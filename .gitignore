@@ -12,6 +12,7 @@ obj/
 appsettings.*.json
 !appsettings.json
 !appsettings.Development.json
+*.log
 
 # Python / AI Service
 __pycache__/
@@ -20,6 +21,9 @@ __pycache__/
 venv/
 .env
 *.egg-info/
+token.txt
+uvicorn.log
+1.50.0
 
 # General
 .DS_Store
