@@ -1,0 +1,26 @@
+# Node / Frontend
+node_modules/
+dist/
+.env
+.env.local
+
+# .NET / Backend
+bin/
+obj/
+*.user
+.vs/
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+
+# Python / AI Service
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.egg-info/
+
+# General
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NeetPrepAI.Api/NeetPrepAI.Api.csproj" />
+    <Project Path="src/NeetPrepAI.Core/NeetPrepAI.Core.csproj" />
+    <Project Path="src/NeetPrepAI.Infrastructure/NeetPrepAI.Infrastructure.csproj" />
+  </Folder>
+</Solution>
