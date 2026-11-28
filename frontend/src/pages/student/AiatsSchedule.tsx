@@ -7,6 +7,7 @@ import {
   Upload, FileText, CheckCircle2
 } from 'lucide-react'
 import { useRef, useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 
 const TYPE_STYLES: Record<string, { bg: string; text: string; border: string; dot: string }> = {
@@ -72,7 +73,7 @@ function UploadPaperModal({ s, onClose }: { s: TestScheduleDto; onClose: () => v
 
   const hasExisting = existing && existing.questionCount > 0
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-4">
       <div className="animate-in slide-in-from-bottom-4 duration-300 w-full max-w-md rounded-2xl bg-white shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between bg-gradient-to-r from-rose-600 to-rose-700 px-5 py-4">
@@ -170,7 +171,7 @@ function UploadPaperModal({ s, onClose }: { s: TestScheduleDto; onClose: () => v
         </div>
       </div>
     </div>
-  )
+  , document.body)
 }
 
 // Modal for configuring and launching a full mock test for an AIATS
@@ -216,7 +217,7 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
     Mixed:  { active: 'bg-sky-600 text-white',     icon: '🎯' },
   }
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
@@ -397,7 +398,7 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
         </div>
       </div>
     </div>
-  )
+  , document.body)
 }
 
 function ScheduleCard({ s, isNext }: { s: TestScheduleDto; isNext: boolean }) {
