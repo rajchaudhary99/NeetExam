@@ -11,24 +11,19 @@ namespace NeetPrepAI.Infrastructure.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<List<int>>(
-                name: "CorrectOptions",
-                table: "Questions",
-                type: "jsonb",
-                nullable: false);
-
-            migrationBuilder.AddColumn<string>(
-                name: "QuestionType",
-                table: "Questions",
-                type: "text",
-                nullable: false,
-                defaultValue: "");
-
-            migrationBuilder.AddColumn<string>(
-                name: "SourceTestCode",
-                table: "Questions",
-                type: "text",
-                nullable: true);
+            migrationBuilder.Sql("""
+                DO $$ BEGIN
+                    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Questions' AND column_name='CorrectOptions') THEN
+                        ALTER TABLE "Questions" ADD "CorrectOptions" jsonb NOT NULL DEFAULT '[]';
+                    END IF;
+                    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Questions' AND column_name='QuestionType') THEN
+                        ALTER TABLE "Questions" ADD "QuestionType" text NOT NULL DEFAULT '';
+                    END IF;
+                    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Questions' AND column_name='SourceTestCode') THEN
+                        ALTER TABLE "Questions" ADD "SourceTestCode" text NULL;
+                    END IF;
+                END $$;
+                """);
         }
 
         /// <inheritdoc />
