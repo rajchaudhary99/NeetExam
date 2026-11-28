@@ -1,6 +1,7 @@
 import { useAuth } from '@/context/AuthContext'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { BookOpen, Brain, Trophy } from 'lucide-react'
+import { BookOpen, Brain, Eye, EyeOff, Trophy } from 'lucide-react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
@@ -14,6 +15,7 @@ type FormData = z.infer<typeof schema>
 export default function LoginPage() {
   const { login } = useAuth()
   const navigate = useNavigate()
+  const [showPassword, setShowPassword] = useState(false)
   const { register, handleSubmit, formState: { errors, isSubmitting }, setError } =
     useForm<FormData>({ resolver: zodResolver(schema) })
 
@@ -30,7 +32,7 @@ export default function LoginPage() {
     <div className="flex min-h-screen flex-col lg:flex-row">
 
       {/* Mobile hero / Desktop left panel */}
-      <div className="relative flex flex-col justify-between bg-gradient-to-br from-sky-500 via-sky-600 to-sky-800 px-6 py-8 text-white lg:w-1/2 lg:p-12">
+      <div className="relative overflow-hidden flex flex-col justify-between bg-gradient-to-br from-sky-500 via-sky-600 to-sky-800 px-6 py-8 text-white lg:w-1/2 lg:p-12">
         {/* Decorative blobs */}
         <div className="pointer-events-none absolute -top-10 -right-10 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-1/4 h-32 w-32 rounded-full bg-sky-300/20 blur-2xl" />
@@ -99,12 +101,18 @@ export default function LoginPage() {
 
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">Password</label>
-              <input
-                {...register('password')}
-                type="password"
-                placeholder="••••••••"
-                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 transition focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20"
-              />
+              <div className="relative">
+                <input
+                  {...register('password')}
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="••••••••"
+                  className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 pr-11 text-sm text-gray-900 placeholder-gray-400 transition focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                />
+                <button type="button" onClick={() => setShowPassword(v => !v)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors">
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
               {errors.password && <p className="mt-1.5 text-xs text-red-500">{errors.password.message}</p>}
             </div>
 

@@ -1,7 +1,8 @@
 import { authApi } from '@/api/auth'
 import { useAuth } from '@/context/AuthContext'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Brain } from 'lucide-react'
+import { Brain, Eye, EyeOff } from 'lucide-react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
@@ -20,6 +21,8 @@ type FormData = z.infer<typeof schema>
 export default function RegisterPage() {
   const { login } = useAuth()
   const navigate = useNavigate()
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirm, setShowConfirm] = useState(false)
   const { register, handleSubmit, formState: { errors, isSubmitting }, setError } =
     useForm<FormData>({ resolver: zodResolver(schema) })
 
@@ -41,7 +44,7 @@ export default function RegisterPage() {
     <div className="flex min-h-screen flex-col lg:flex-row">
 
       {/* Mobile hero / Desktop left panel */}
-      <div className="relative flex flex-col justify-between bg-gradient-to-br from-sky-500 via-sky-600 to-sky-800 px-6 py-8 text-white lg:w-1/2 lg:p-12">
+      <div className="relative overflow-hidden flex flex-col justify-between bg-gradient-to-br from-sky-500 via-sky-600 to-sky-800 px-6 py-8 text-white lg:w-1/2 lg:p-12">
         <div className="pointer-events-none absolute -top-10 -right-10 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-1/4 h-32 w-32 rounded-full bg-sky-300/20 blur-2xl" />
 
@@ -97,12 +100,24 @@ export default function RegisterPage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-gray-700">Password</label>
-                <input {...register('password')} type="password" placeholder="Min. 6 chars" className={inputCls} />
+                <div className="relative">
+                  <input {...register('password')} type={showPassword ? 'text' : 'password'} placeholder="Min. 6 chars" className={inputCls + ' pr-11'} />
+                  <button type="button" onClick={() => setShowPassword(v => !v)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors">
+                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
                 {errors.password && <p className="mt-1.5 text-xs text-red-500">{errors.password.message}</p>}
               </div>
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-gray-700">Confirm</label>
-                <input {...register('confirmPassword')} type="password" placeholder="••••••••" className={inputCls} />
+                <div className="relative">
+                  <input {...register('confirmPassword')} type={showConfirm ? 'text' : 'password'} placeholder="••••••••" className={inputCls + ' pr-11'} />
+                  <button type="button" onClick={() => setShowConfirm(v => !v)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors">
+                    {showConfirm ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
                 {errors.confirmPassword && <p className="mt-1.5 text-xs text-red-500">{errors.confirmPassword.message}</p>}
               </div>
             </div>
