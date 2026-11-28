@@ -69,7 +69,6 @@ function DifficultyPicker({ value, onChange }: { value: Difficulty; onChange: (v
 type Tab = 'practice' | 'mock'
 type PracticeMode = 'Learning' | 'Practice' | 'Timed'
 type Stage = 'config' | 'active' | 'done'
-type MockTestType = 'ChapterWise' | 'SubjectWise' | 'FullSyllabus' | 'WeakTopic' | 'IncorrectQuestions' | 'AiatsPrep' | 'Custom'
 
 function GeneratingOverlay() {
   useEffect(() => {
@@ -275,7 +274,6 @@ export default function TestsModule() {
   const startRef = useRef(Date.now())
   const [mockCount, setMockCount] = useState(10)
   const [mockDuration, setMockDuration] = useState(15)
-  const [mockTestType, setMockTestType] = useState<MockTestType>('Custom')
 
   const practiceMutation = useMutation({
     mutationFn: () => practiceApi.generate(subject, chapter.trim() || undefined, practiceCount, difficulty).then(r => r.data),
@@ -303,7 +301,7 @@ export default function TestsModule() {
   })
 
   const mockMutation = useMutation({
-    mutationFn: () => testsApi.generate({ subject, chapter: chapter.trim() || undefined, questionCount: mockCount, durationMinutes: mockDuration, difficulty, testType: mockTestType }).then(r => r.data),
+    mutationFn: () => testsApi.generate({ subject, chapter: chapter.trim() || undefined, questionCount: mockCount, durationMinutes: mockDuration, difficulty }).then(r => r.data),
     onSuccess: test => navigate(`/student/tests/${test.id}/take`),
   })
 
@@ -473,33 +471,7 @@ export default function TestsModule() {
         {/* Mock config */}
         {activeTab === 'mock' && (
           <div className="animate-in slide-in-from-bottom-4 duration-300 stagger-2 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm space-y-5">
-            {/* Test Type */}
-            <div>
-              <h2 className="mb-3 text-sm font-semibold text-gray-900">Test Type</h2>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {([
-                  { id: 'Custom',             label: 'Custom',           desc: 'Your selection',          color: 'text-sky-600',     bg: 'bg-sky-50',     ring: 'ring-sky-400' },
-                  { id: 'ChapterWise',        label: 'Chapter-wise',     desc: 'Single chapter focus',    color: 'text-sky-600',     bg: 'bg-sky-50',     ring: 'ring-sky-400' },
-                  { id: 'SubjectWise',        label: 'Subject-wise',     desc: 'Full subject coverage',   color: 'text-emerald-600', bg: 'bg-emerald-50', ring: 'ring-emerald-400' },
-                  { id: 'FullSyllabus',       label: 'Full Syllabus',    desc: 'All chapters mixed',      color: 'text-amber-600',   bg: 'bg-amber-50',   ring: 'ring-amber-400' },
-                  { id: 'WeakTopic',          label: 'Weak Topic',       desc: 'Auto-detect weak areas',  color: 'text-red-600',     bg: 'bg-red-50',     ring: 'ring-red-400' },
-                  { id: 'IncorrectQuestions', label: 'Incorrect Qs',     desc: 'Retry your mistakes',     color: 'text-rose-600',    bg: 'bg-rose-50',    ring: 'ring-rose-400' },
-                  { id: 'AiatsPrep',          label: 'AIATS Prep',       desc: 'AIATS-style questions',   color: 'text-sky-600',     bg: 'bg-sky-50',     ring: 'ring-sky-400' },
-                ] as const).map(t => {
-                  const active = mockTestType === t.id
-                  return (
-                    <button key={t.id} onClick={() => setMockTestType(t.id as MockTestType)}
-                      className={`flex flex-col items-start gap-1 rounded-xl border-2 p-3 text-left transition-all ${
-                        active ? `border-transparent ring-2 ${t.ring} ${t.bg}` : 'border-slate-100 bg-slate-50/50 hover:border-slate-200'
-                      }`}>
-                      <span className={`text-xs font-semibold ${active ? t.color : 'text-gray-700'}`}>{t.label}</span>
-                      <span className="text-xs text-slate-400 leading-tight">{t.desc}</span>
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-            <div className="border-t border-slate-50 pt-4">
+
               <h2 className="mb-3 text-sm font-semibold text-gray-900">Difficulty Level</h2>
               <DifficultyPicker value={difficulty} onChange={setDifficulty} />
             </div>
@@ -528,7 +500,6 @@ export default function TestsModule() {
               ...(activeTab === 'mock'
                 ? [
                     { icon: Clock, text: `${mockDuration} min`, color: 'text-amber-600', bg: 'bg-amber-50' },
-                    { icon: Target, text: mockTestType.replace(/([A-Z])/g, ' $1').trim(), color: 'text-sky-600', bg: 'bg-sky-50' },
                   ]
                 : [{ icon: PRACTICE_MODES.find(m => m.id === practiceMode)?.icon ?? Sparkles, text: practiceMode, color: PRACTICE_MODES.find(m => m.id === practiceMode)?.color ?? 'text-sky-600', bg: PRACTICE_MODES.find(m => m.id === practiceMode)?.bg ?? 'bg-sky-50' }]
               ),
