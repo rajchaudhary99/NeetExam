@@ -184,11 +184,7 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
   useEffect(() => {
     const el = document.getElementById('main-scroll')
     if (el) el.style.overflow = 'hidden'
-    document.body.style.overflow = 'hidden'
-    return () => {
-      if (el) el.style.overflow = ''
-      document.body.style.overflow = ''
-    }
+    return () => { if (el) el.style.overflow = '' }
   }, [])
 
   const chapterForSubject = () => {
@@ -278,7 +274,7 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
         </div>
 
         {/* Scrollable body */}
-        <div className="overflow-y-auto flex-1 px-5 py-4 space-y-4 sm:px-6 sm:py-5 sm:space-y-5">
+        <div className="overflow-y-auto overscroll-contain flex-1 px-5 py-4 space-y-4 sm:px-6 sm:py-5 sm:space-y-5" style={{ WebkitOverflowScrolling: 'touch' }}>
 
           {/* Subject */}
           <div>
