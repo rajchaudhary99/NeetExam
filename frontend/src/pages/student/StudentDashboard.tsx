@@ -97,8 +97,8 @@ export default function StudentDashboard() {
   const { user } = useAuth()
   const navigate = useNavigate()
 
-  useQuery({ queryKey: ['attempts'], queryFn: () => testsApi.myAttempts().then(r => r.data) })
-  const { data: tests }    = useQuery({ queryKey: ['tests'],             queryFn: () => testsApi.list().then(r => r.data) })
+  const { data: allAttempts } = useQuery({ queryKey: ['my-attempts'], queryFn: () => testsApi.myAttempts().then(r => r.data) })
+  const { data: allTests }    = useQuery({ queryKey: ['tests'],        queryFn: () => testsApi.list().then(r => r.data) })
   const { data: upcoming } = useQuery({ queryKey: ['schedule-upcoming'], queryFn: () => scheduleApi.getUpcoming().then(r => r.data) })
   const { data: analytics }= useQuery({ queryKey: ['analytics-me'],     queryFn: () => analyticsApi.me().then(r => r.data) })
 
@@ -113,7 +113,9 @@ export default function StudentDashboard() {
     : null
   const trend     = analytics ? Math.round(analytics.trendVsLast) : 0
 
-  const recentTests = tests?.slice(-3).reverse() ?? []
+  // Only show tests this user has attempted, sorted by most recent
+  const myTestIds = new Set(allAttempts?.map(a => a.testId) ?? [])
+  const recentTests = allTests?.filter(t => myTestIds.has(t.id)).slice(-3).reverse() ?? []
   const nextTest = upcoming?.[0] ?? null
 
   const subjectAccuracy = SUBJECT_CONFIG.map(s => ({
@@ -134,10 +136,10 @@ export default function StudentDashboard() {
   const todayFocus = revision?.todayTasks?.[0] ?? null
 
   return (
-    <div className="min-h-full bg-slate-50">
+    <div className="min-h-full bg-slate-50 overflow-x-hidden">
 
       {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-sky-700 via-sky-600 to-sky-500 px-5 pt-7 pb-20 sm:px-8 sm:pt-9">
+      <div className="relative overflow-hidden bg-gradient-to-br from-sky-700 via-sky-600 to-sky-500 px-4 pt-7 pb-20 sm:px-8 sm:pt-9">
         <div className="pointer-events-none absolute -top-20 -right-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-1/4 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
 

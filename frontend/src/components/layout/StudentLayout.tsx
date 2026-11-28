@@ -114,18 +114,18 @@ export default function StudentLayout() {
       <div className="flex flex-1 flex-col overflow-hidden">
 
         {/* Mobile top bar */}
-        <header className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
+        <header className="relative flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
           <button onClick={() => setDrawerOpen(true)}
             className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
             <Menu size={18} />
           </button>
-          <div className="flex items-center gap-2">
+          <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-sky-700">
               <Brain size={14} className="text-white" />
             </div>
             <span className="text-sm font-bold text-gray-900">NEETPrep AI</span>
           </div>
-          <div className="w-9" /> {/* spacer */}
+          <div className="w-9" />
         </header>
 
         {/* Page content */}
