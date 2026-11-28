@@ -89,7 +89,7 @@ public static class AiatsSeeder
                 BotanyTopics="Microbes in Human Welfare, Organisms and Populations",
                 ZoologyTopics="Human Health & Disease, Evolution" },
 
-            new() { TestCode="AIATS-2", TestType="AIATS", TestDate=new DateTime(2026,11,29,8,30,0,DateTimeKind.Utc),
+            new() { TestCode="AIATS-2", TestType="AIATS", TestDate=new DateTime(2026,12,2,8,30,0,DateTimeKind.Utc),
                 PhysicsTopics="Laws of Motion, Work, Energy and Power",
                 ChemistryTopics="Classification of Elements and Periodicity in Properties, Chemical Bonding and Molecular Structure",
                 BotanyTopics="Biological Classification, Morphology of Flowering Plants",
