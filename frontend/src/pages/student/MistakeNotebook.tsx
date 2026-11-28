@@ -74,7 +74,7 @@ export default function MistakeNotebook() {
         <div className="grid grid-cols-3 gap-3">
           {([
             { label: 'Conceptual',  Icon: Brain,         accent: 'bg-sky-500',    iconBg: 'bg-sky-50',    iconColor: 'text-sky-500',    bar: 'bg-sky-400',    count: (allMistakes as any[]).filter(m => m.category === 'Conceptual').length },
-            { label: 'Formula',     Icon: FlaskConical,  accent: 'bg-violet-500', iconBg: 'bg-violet-50', iconColor: 'text-violet-500', bar: 'bg-violet-400', count: (allMistakes as any[]).filter(m => m.category === 'Formula').length },
+            { label: 'Formula',     Icon: FlaskConical,  accent: 'bg-sky-500', iconBg: 'bg-sky-50', iconColor: 'text-sky-500', bar: 'bg-sky-400', count: (allMistakes as any[]).filter(m => m.category === 'Formula').length },
             { label: 'Calculation', Icon: Calculator,    accent: 'bg-amber-500',  iconBg: 'bg-amber-50',  iconColor: 'text-amber-500',  bar: 'bg-amber-400',  count: (allMistakes as any[]).filter(m => m.category === 'Calculation').length },
           ] as const).map(({ label, Icon, accent, iconBg, iconColor, bar, count }) => {
             const total = (allMistakes as any[]).length

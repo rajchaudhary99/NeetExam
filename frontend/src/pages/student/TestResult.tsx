@@ -257,7 +257,7 @@ function ReviewTab({ result }: { result: TestResult }) {
               <span className="text-xs font-semibold text-gray-700">Q{q.questionNumber}</span>
               <span className="rounded-full bg-white border border-slate-200 px-2 py-0.5 text-xs text-slate-500">{q.chapter}</span>
               {q.wasMarkedForReview && (
-                <span className="rounded-full bg-purple-100 border border-purple-200 px-2 py-0.5 text-xs text-sky-700">📌 Marked</span>
+                <span className="rounded-full bg-sky-100 border border-sky-200 px-2 py-0.5 text-xs text-sky-700">📌 Marked</span>
               )}
             </div>
             <span className="text-xs text-slate-400">{fmt(q.timeSpentSeconds)}</span>
@@ -356,7 +356,7 @@ function FeedbackTab({ attemptId }: { attemptId: string }) {
     <div className="space-y-4">
       {/* Motivational banner */}
       {feedback.motivationalNote && (
-        <div className="rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 px-5 py-4 flex items-center gap-3">
+        <div className="rounded-2xl bg-gradient-to-r from-sky-600 to-sky-700 px-5 py-4 flex items-center gap-3">
           <span className="text-2xl">🎯</span>
           <p className="text-sm font-semibold text-white leading-snug">{feedback.motivationalNote}</p>
         </div>

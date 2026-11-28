@@ -16,7 +16,7 @@ const STATUS_STYLE: Record<QStatus, string> = {
   'not-visited':     'bg-slate-100 text-slate-500 border border-slate-200',
   'answered':        'bg-emerald-500 text-white border border-emerald-600',
   'not-answered':    'bg-red-400 text-white border border-red-500',
-  'marked':          'bg-sky-500 text-white border border-purple-600',
+  'marked':          'bg-sky-500 text-white border border-sky-600',
   'answered-marked': 'bg-sky-500 text-white border border-sky-600',
 }
 
@@ -240,7 +240,7 @@ export default function TakeTest() {
                   <button onClick={toggleMark}
                     className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
                       isMarked
-                        ? 'bg-purple-100 text-sky-700 border border-purple-200'
+                        ? 'bg-sky-100 text-sky-700 border border-sky-200'
                         : 'border border-slate-200 text-slate-500 hover:bg-slate-50'
                     }`}>
                     {isMarked ? <BookmarkCheck size={11} /> : <Bookmark size={11} />}
@@ -288,7 +288,7 @@ export default function TakeTest() {
                     onClick={() => setAnswers(prev => ({ ...prev, [question.id]: i }))}
                     className={`group flex w-full items-center gap-4 rounded-2xl border-2 p-4 text-left transition-all duration-150 ${
                       answers[question.id] === i
-                        ? 'border-indigo-500 bg-sky-50 shadow-sm'
+                        ? 'border-sky-500 bg-sky-50 shadow-sm'
                         : 'border-slate-100 bg-white hover:border-sky-200 hover:bg-sky-50/40'
                     }`}>
                     <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold transition-colors ${
@@ -362,7 +362,7 @@ export default function TakeTest() {
           <div className="mt-4 grid grid-cols-2 gap-1.5 border-t border-slate-100 pt-3">
             {[
               { label: 'Answered', value: Object.keys(answers).length, color: 'text-emerald-600' },
-              { label: 'Marked', value: markedForReview.size, color: 'text-purple-600' },
+              { label: 'Marked', value: markedForReview.size, color: 'text-sky-600' },
               { label: 'Skipped', value: test.questions.length - answered, color: 'text-red-500' },
               { label: 'Total', value: test.questions.length, color: 'text-slate-600' },
             ].map(({ label, value, color }) => (

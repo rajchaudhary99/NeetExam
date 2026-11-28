@@ -13,7 +13,7 @@ import { useNavigate } from 'react-router-dom'
 const TYPE_STYLES: Record<string, { bg: string; text: string; border: string; dot: string }> = {
   UT:    { bg: 'bg-sky-50',    text: 'text-sky-700',    border: 'border-sky-200',    dot: 'bg-sky-500' },
   PT:    { bg: 'bg-amber-50',   text: 'text-amber-700',   border: 'border-amber-200',   dot: 'bg-amber-500' },
-  CT:    { bg: 'bg-sky-50',  text: 'text-sky-700',  border: 'border-purple-200',  dot: 'bg-sky-500' },
+  CT:    { bg: 'bg-sky-50',  text: 'text-sky-700',  border: 'border-sky-200',  dot: 'bg-sky-500' },
   AIATS: { bg: 'bg-rose-50',    text: 'text-rose-700',    border: 'border-rose-200',    dot: 'bg-rose-500' },
   FST:   { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200', dot: 'bg-emerald-500' },
 }
@@ -226,10 +226,10 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
       <div className="animate-in slide-in-from-bottom-4 fade-in duration-300 relative w-full max-w-md max-h-[90vh] flex flex-col rounded-3xl bg-white shadow-2xl overflow-hidden">
 
         {/* Header */}
-        <div className="relative shrink-0 bg-gradient-to-br from-sky-500 via-sky-600 to-indigo-700 px-5 pt-5 pb-5 sm:px-6 sm:pt-6 sm:pb-7">
+        <div className="relative shrink-0 bg-gradient-to-br from-sky-500 via-sky-600 to-sky-700 px-5 pt-5 pb-5 sm:px-6 sm:pt-6 sm:pb-7">
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
-            <div className="absolute bottom-0 left-1/3 h-24 w-24 rounded-full bg-indigo-400/20 blur-2xl" />
+            <div className="absolute bottom-0 left-1/3 h-24 w-24 rounded-full bg-sky-400/20 blur-2xl" />
           </div>
           <div className="relative flex items-start justify-between">
             <div>
@@ -382,7 +382,7 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
           <button
             onClick={() => mockMutation.mutate()}
             disabled={mockMutation.isPending}
-            className="w-full flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 py-4 text-sm font-bold text-white shadow-lg shadow-sky-200/60 hover:opacity-90 transition-all disabled:opacity-60 active:scale-[0.98]"
+            className="w-full flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-sky-500 to-sky-600 py-4 text-sm font-bold text-white shadow-lg shadow-sky-200/60 hover:opacity-90 transition-all disabled:opacity-60 active:scale-[0.98]"
           >
             {mockMutation.isPending
               ? <><Loader2 size={16} className="animate-spin" /> Generating your test…</>
@@ -577,7 +577,7 @@ export default function AiatsSchedule() {
 
   return (
     <div className="min-h-full">
-      <div className="bg-gradient-to-br from-sky-600 via-sky-600 to-indigo-700 px-4 py-6 text-white sm:px-8 sm:py-8">
+      <div className="bg-gradient-to-br from-sky-600 via-sky-600 to-sky-700 px-4 py-6 text-white sm:px-8 sm:py-8">
         <h1 className="text-lg font-bold sm:text-2xl">AIATS Prime Schedule</h1>
         <p className="mt-0.5 text-xs text-sky-200 sm:text-sm">NEET 2026-27 · Class XII Passed · 2:00 PM – 5:00 PM</p>
         <div className="mt-4 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-3">

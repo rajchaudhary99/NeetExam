@@ -237,7 +237,7 @@ export default function StudentDashboard() {
             { label: 'Tests Taken',  value: String(analytics?.totalAttempts ?? 0), icon: BookOpen,    from: 'from-sky-500',     to: 'to-sky-700' },
             { label: 'Avg Accuracy', value: `${avgScore}%`,                icon: Target,      from: 'from-emerald-500', to: 'to-teal-600' },
             { label: 'Best Score',   value: `${best}%`,                    icon: Award,       from: 'from-amber-500',   to: 'to-orange-500' },
-            { label: 'Next AIATS',   value: nextTest?.testCode ?? '—',     icon: CalendarDays,from: 'from-violet-500',  to: 'to-purple-600' },
+            { label: 'Next AIATS',   value: nextTest?.testCode ?? '—',     icon: CalendarDays, from: 'from-sky-500',  to: 'to-sky-600' },
           ].map(({ label, value, icon: Icon, from, to }) => (
             <div key={label} className="rounded-2xl bg-white border border-slate-100 p-4 shadow-sm sm:p-5">
               <div className={`mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ${from} ${to} shadow-sm`}>
@@ -276,7 +276,7 @@ export default function StudentDashboard() {
 
         {/* Today's Focus card */}
         {todayFocus && (
-          <div className="rounded-2xl border border-sky-100 bg-gradient-to-r from-sky-50 to-indigo-50 p-4 flex items-center gap-4">
+          <div className="rounded-2xl border border-sky-100 bg-gradient-to-r from-sky-50 to-sky-100 p-4 flex items-center gap-4">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-600 shadow-sm">
               <Target size={18} className="text-white" />
             </div>

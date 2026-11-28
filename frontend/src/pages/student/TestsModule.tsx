@@ -30,7 +30,7 @@ const SUBJECTS = [
 ]
 
 const PRACTICE_MODES = [
-  { id: 'Learning', label: 'Learning', desc: 'Explanation after each answer', icon: BookOpen, color: 'text-sky-600', bg: 'bg-sky-50', ring: 'ring-violet-400' },
+  { id: 'Learning', label: 'Learning', desc: 'Explanation after each answer', icon: BookOpen, color: 'text-sky-600', bg: 'bg-sky-50', ring: 'ring-sky-400' },
   { id: 'Practice', label: 'Practice', desc: 'Answer without feedback', icon: Target, color: 'text-sky-600', bg: 'bg-sky-50', ring: 'ring-sky-400' },
   { id: 'Timed', label: 'Timed', desc: 'Race against the clock', icon: Clock, color: 'text-amber-600', bg: 'bg-amber-50', ring: 'ring-amber-400' },
 ]
@@ -173,7 +173,7 @@ function CountSlider({ value, onChange, min, max, step, label, unit = '' }: {
       <div className="relative">
         <input type="range" min={min} max={max} step={step} value={value}
           onChange={e => onChange(Number(e.target.value))}
-          className="w-full h-2 cursor-pointer rounded-full appearance-none bg-slate-100 accent-indigo-600"
+          className="w-full h-2 cursor-pointer rounded-full appearance-none bg-slate-100 accent-sky-600"
           style={{ background: `linear-gradient(to right, #0ea5e9 ${pct}%, #e2e8f0 ${pct}%)` }} />
       </div>
       <div className="mt-1.5 flex justify-between text-xs text-slate-400">
@@ -359,7 +359,7 @@ export default function TestsModule() {
       <div className="relative overflow-hidden bg-gradient-to-br from-sky-700 via-sky-600 to-sky-500 px-8 pt-8 pb-10">
         {/* Decorative blobs */}
         <div className="pointer-events-none absolute -top-10 -right-10 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-1/3 h-32 w-32 rounded-full bg-purple-400/20 blur-2xl" />
+        <div className="pointer-events-none absolute bottom-0 left-1/3 h-32 w-32 rounded-full bg-sky-400/20 blur-2xl" />
 
         <div className="animate-in slide-in-from-top duration-300 relative">
           <div className="flex items-center gap-2.5 mb-1">
@@ -524,7 +524,7 @@ export default function TestsModule() {
             className={`group w-full relative overflow-hidden rounded-xl py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 active:scale-[0.98] disabled:opacity-60 ${
               activeTab === 'practice'
                 ? 'bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-500 hover:to-sky-500 shadow-sky-200'
-                : 'bg-gradient-to-r from-sky-800 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 shadow-purple-200'
+                : 'bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-500 hover:to-sky-600 shadow-sky-200'
             }`}>
             <span className="relative flex items-center justify-center gap-2">
               {practiceMutation.isPending || mockMutation.isPending
