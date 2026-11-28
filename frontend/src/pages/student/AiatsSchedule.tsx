@@ -435,81 +435,78 @@ function ScheduleCard({ s, isNext }: { s: TestScheduleDto; isNext: boolean }) {
           </div>
         )}
 
-        <div className="p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${style.bg}`}>
-                {s.isPast
-                  ? <CheckCircle size={18} className="text-slate-400" />
-                  : <Clock size={18} className={style.text} />
-                }
-              </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-base font-bold text-gray-900">{s.testCode}</span>
-                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${style.bg} ${style.text}`}>
-                    {TYPE_LABELS[s.testType] ?? s.testType}
+        <div className="p-4">
+          {/* Top row: icon + info */}
+          <div className="flex items-start gap-3">
+            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${style.bg}`}>
+              {s.isPast
+                ? <CheckCircle size={16} className="text-slate-400" />
+                : <Clock size={16} className={style.text} />
+              }
+            </div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm font-bold text-gray-900">{s.testCode}</span>
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${style.bg} ${style.text}`}>
+                  {TYPE_LABELS[s.testType] ?? s.testType}
+                </span>
+                {s.isFullSyllabus && (
+                  <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                    Full Syllabus
                   </span>
-                  {s.isFullSyllabus && (
-                    <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-                      Full Syllabus
+                )}
+              </div>
+              <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
+                <Calendar size={11} />
+                <span>{dateStr}</span>
+                <span>·</span>
+                <span>{dayStr}</span>
+                {!s.isPast && s.daysUntil > 0 && (
+                  <>
+                    <span>·</span>
+                    <span className={`font-semibold ${s.daysUntil <= 7 ? 'text-red-500' : 'text-sky-500'}`}>
+                      {s.daysUntil}d away
                     </span>
-                  )}
-                </div>
-                <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-400">
-                  <Calendar size={11} />
-                  <span>{dateStr}</span>
-                  <span>·</span>
-                  <span>{dayStr}</span>
-                  {!s.isPast && s.daysUntil > 0 && (
-                    <>
-                      <span>·</span>
-                      <span className={`font-semibold ${s.daysUntil <= 7 ? 'text-red-500' : 'text-sky-500'}`}>
-                        {s.daysUntil}d away
-                      </span>
-                    </>
-                  )}
-                  {s.isPast && <span className="font-medium text-slate-400">Completed</span>}
-                </div>
+                  </>
+                )}
+                {s.isPast && <span className="font-medium text-slate-400">Completed</span>}
               </div>
             </div>
+          </div>
 
-            {/* Action buttons */}
-            <div className="shrink-0 flex flex-col xs:flex-row flex-wrap items-end xs:items-center gap-1.5">
-              <button onClick={() => setExpanded(v => !v)}
-                className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-500 transition hover:bg-slate-50">
-                {expanded ? 'Hide' : 'Topics'}
+          {/* Action buttons row */}
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+            <button onClick={() => setExpanded(v => !v)}
+              className="flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-500 transition hover:bg-slate-50">
+              <BookOpen size={11} />
+              {expanded ? 'Hide Topics' : 'Topics'}
+            </button>
+
+            <button onClick={() => setUploadModalOpen(true)}
+              className="flex items-center gap-1.5 rounded-lg bg-rose-50 border border-rose-200 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100">
+              <Upload size={11} /> Upload Paper
+            </button>
+
+            <button onClick={() => setMockModalOpen(true)}
+              className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-sky-600 to-sky-700 px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 shadow-sm">
+              <Trophy size={11} /> Mock Test
+            </button>
+
+            {!s.isFullSyllabus && practiceTopics.length > 0 && (
+              <button onClick={() => setPracticeOpen(v => !v)}
+                className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200">
+                <Sparkles size={11} />
+                Practice
+                {practiceOpen ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
               </button>
-
-              <button onClick={() => setUploadModalOpen(true)}
-                className="flex items-center gap-1 rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100">
-                <Upload size={11} />
-                <span className="hidden sm:inline">Upload</span>
-                <span className="sm:hidden">Paper</span>
+            )}
+            {s.isFullSyllabus && (
+              <button
+                onClick={() => navigate('/student/tests-module', { state: { aiats: { testCode: s.testCode, subject: 0, chapter: undefined, isFullSyllabus: true } } })}
+                className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200">
+                <Sparkles size={11} /> Practice
               </button>
-
-              <button onClick={() => setMockModalOpen(true)}
-                className="flex items-center gap-1 rounded-lg bg-gradient-to-r from-sky-600 to-sky-700 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 shadow-sm">
-                <Trophy size={11} />
-                <span>Mock</span>
-              </button>
-
-              {!s.isFullSyllabus && practiceTopics.length > 0 && (
-                <button onClick={() => setPracticeOpen(v => !v)}
-                  className="flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200">
-                  <Sparkles size={11} />
-                  <span>Practice</span>
-                  {practiceOpen ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
-                </button>
-              )}
-              {s.isFullSyllabus && (
-                <button
-                  onClick={() => navigate('/student/tests-module', { state: { aiats: { testCode: s.testCode, subject: 0, chapter: undefined, isFullSyllabus: true } } })}
-                  className="flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200">
-                  <Sparkles size={11} /> Practice
-                </button>
-              )}
-            </div>
+            )}
           </div>
 
           {/* Topic-wise practice picker */}
