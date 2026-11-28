@@ -232,26 +232,24 @@ export default function StudentTests() {
         </div>
 
         {/* Stat cards */}
-        <div className="relative grid grid-cols-3 gap-3">
+        <div className="relative grid grid-cols-3 gap-2">
           {[
             { label: 'Tests',    value: tests?.length ?? 0,                      icon: BookOpen  },
             { label: 'Attempts', value: attempts?.length ?? 0,                   icon: History   },
             { label: 'Best',     value: attempts?.length ? `${bestPct}%` : '—', icon: Sparkles  },
           ].map(({ label, value, icon: Icon }) => (
-            <div key={label} className="rounded-2xl bg-white/15 border border-white/20 backdrop-blur px-4 py-3 flex items-center gap-3">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/20">
-                <Icon size={14} className="text-white" />
+            <div key={label} className="rounded-2xl bg-white/15 border border-white/20 backdrop-blur px-3 py-3 flex flex-col items-center gap-1 text-center">
+              <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-white/20">
+                <Icon size={13} className="text-white" />
               </div>
-              <div>
-                <p className="text-xl font-extrabold text-white leading-none">{value}</p>
-                <p className="text-xs text-sky-200/80 mt-0.5">{label}</p>
-              </div>
+              <p className="text-xl font-extrabold text-white leading-none">{value}</p>
+              <p className="text-xs text-sky-200/80">{label}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="px-4 pt-5 pb-6 space-y-4 sm:px-8 max-w-3xl mx-auto">
+      <div className="px-4 pt-5 pb-24 space-y-4 sm:px-8 max-w-3xl mx-auto">
 
         {/* Test list */}
         {testsLoading ? (
