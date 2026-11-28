@@ -400,7 +400,7 @@ export default function TestsModule() {
         </div>
       </div>
 
-      <div className="p-5 max-w-2xl mx-auto space-y-4 -mt-2">
+      <div className="p-5 max-w-2xl mx-auto space-y-4 -mt-2 pb-10">
 
         {/* Subject card */}
         <div className="animate-in slide-in-from-bottom-4 duration-300 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
