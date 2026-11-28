@@ -290,9 +290,11 @@ function ReviewTab({ result }: { result: TestResult }) {
                 <p className="text-xs font-semibold text-red-700 mb-1 flex items-center gap-1">
                   <XCircle size={11} /> Why this was wrong
                 </p>
-                <div className="flex gap-2 text-xs text-red-600 mb-2">
-                  <span>Your answer: <span className="font-bold">{['A','B','C','D'][q.givenAnswer!]}. {q.options[q.givenAnswer!]}</span></span>
-                </div>
+                {q.givenAnswer != null && (
+                  <div className="flex gap-2 text-xs text-red-600 mb-2">
+                    <span>Your answer: <span className="font-bold">{['A','B','C','D'][q.givenAnswer]}. {q.options[q.givenAnswer]}</span></span>
+                  </div>
+                )}
                 <div className="flex gap-2 text-xs text-emerald-700 mb-2">
                   <span>Correct answer: <span className="font-bold">{['A','B','C','D'][q.correctOption]}. {q.options[q.correctOption]}</span></span>
                 </div>

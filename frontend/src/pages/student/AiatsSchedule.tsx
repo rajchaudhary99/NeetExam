@@ -181,7 +181,6 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
   const [duration, setDuration] = useState(30)
   const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard' | 'Mixed'>('Mixed')
 
-  // Build chapter context from the selected subject's topics
   const chapterForSubject = () => {
     if (s.isFullSyllabus) return undefined
     const topics = subject === 0 ? s.physicsTopics
@@ -204,126 +203,193 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
   const subj = SUBJECT_OPTIONS[subject]
   const topicsPreview = chapterForSubject()
 
+  const DIFFICULTY_STYLES: Record<string, { active: string; icon: string }> = {
+    Easy:   { active: 'bg-emerald-500 text-white', icon: '🟢' },
+    Medium: { active: 'bg-amber-500 text-white',   icon: '🟡' },
+    Hard:   { active: 'bg-red-500 text-white',     icon: '🔴' },
+    Mixed:  { active: 'bg-sky-600 text-white',     icon: '🎯' },
+  }
+
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-      <div className="animate-in slide-in-from-bottom-4 duration-300 w-full max-w-md rounded-2xl bg-white shadow-2xl overflow-hidden">
-        {/* Header */}
-        <div className="flex items-center justify-between bg-gradient-to-r from-sky-600 to-sky-700 px-5 py-4">
-          <div>
-            <p className="text-xs text-sky-200">Full Mock Test</p>
-            <h3 className="text-base font-bold text-white">{s.testCode}</h3>
-          </div>
-          <button onClick={onClose} className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors">
-            <X size={14} />
-          </button>
-        </div>
+    <div
+      className="fixed inset-0 z-50 overflow-y-auto"
+      onClick={e => { if (e.target === e.currentTarget) onClose() }}
+    >
+      {/* Backdrop */}
+      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" />
 
-        <div className="p-5 space-y-4">
-          {/* Subject */}
-          <div>
-            <p className="mb-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Subject</p>
-            <div className="grid grid-cols-3 gap-2">
-              {SUBJECT_OPTIONS.map(opt => (
-                <button key={opt.value} onClick={() => setSubject(opt.value)}
-                  className={`flex flex-col items-center gap-1.5 rounded-xl border-2 py-3 transition-all ${
-                    subject === opt.value
-                      ? `border-transparent ring-2 ${opt.ring} ${opt.bg}`
-                      : 'border-slate-100 bg-slate-50 hover:border-slate-200'
-                  }`}>
-                  <opt.icon size={18} className={subject === opt.value ? opt.color : 'text-slate-400'} />
-                  <span className={`text-xs font-semibold ${subject === opt.value ? opt.color : 'text-slate-600'}`}>{opt.label}</span>
-                </button>
+      {/* Scroll container with top padding */}
+      <div className="relative flex min-h-full items-start justify-center px-4 pt-16 pb-8">
+        <div className="animate-in slide-in-from-bottom-6 fade-in duration-300 w-full max-w-md rounded-3xl bg-white shadow-2xl overflow-hidden">
+
+          {/* Header */}
+          <div className="relative bg-gradient-to-br from-sky-500 via-sky-600 to-indigo-700 px-6 pt-6 pb-8">
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
+              <div className="absolute -top-8 -right-8 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
+              <div className="absolute bottom-0 left-1/4 h-20 w-20 rounded-full bg-white/10 blur-xl" />
+            </div>
+            <div className="relative flex items-start justify-between">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="rounded-full bg-white/20 border border-white/30 px-2.5 py-0.5 text-xs font-semibold text-white">
+                    Full Mock Test
+                  </span>
+                  {s.isFullSyllabus && (
+                    <span className="rounded-full bg-emerald-400/30 border border-emerald-300/40 px-2.5 py-0.5 text-xs font-semibold text-emerald-100">
+                      Full Syllabus
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-2xl font-extrabold text-white">{s.testCode}</h3>
+                <p className="mt-0.5 text-sm text-sky-200">
+                  {new Date(s.testDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+                </p>
+              </div>
+              <button
+                onClick={onClose}
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors mt-1"
+              >
+                <X size={15} />
+              </button>
+            </div>
+
+            {/* Summary pills in header */}
+            <div className="relative mt-4 flex flex-wrap gap-2">
+              {[
+                { label: subj.label,             icon: '📚' },
+                { label: `${questionCount} Qs`,  icon: '❓' },
+                { label: `${duration} min`,       icon: '⏱️' },
+                { label: difficulty,              icon: DIFFICULTY_STYLES[difficulty].icon },
+              ].map(({ label, icon }) => (
+                <span key={label} className="flex items-center gap-1 rounded-full bg-white/20 border border-white/20 px-3 py-1 text-xs font-semibold text-white">
+                  {icon} {label}
+                </span>
               ))}
             </div>
           </div>
 
-          {/* Topics preview */}
-          {topicsPreview && (
-            <div className="rounded-xl bg-slate-50 border border-slate-100 px-3 py-2.5">
-              <p className="text-xs font-semibold text-slate-500 mb-1">Syllabus for this test:</p>
-              <p className="text-xs text-slate-600 leading-relaxed">{topicsPreview}</p>
-            </div>
-          )}
-          {s.isFullSyllabus && (
-            <div className="rounded-xl bg-emerald-50 border border-emerald-100 px-3 py-2.5">
-              <p className="text-xs font-semibold text-emerald-700">📚 Full NEET Syllabus — Class XI & XII</p>
-            </div>
-          )}
+          {/* Body */}
+          <div className="px-6 py-5 space-y-5">
 
-          {/* Difficulty */}
-          <div>
-            <p className="mb-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Difficulty</p>
-            <div className="grid grid-cols-4 gap-1.5">
-              {(['Easy', 'Medium', 'Hard', 'Mixed'] as const).map(d => (
-                <button key={d} onClick={() => setDifficulty(d)}
-                  className={`rounded-lg py-2 text-xs font-semibold transition-all ${
-                    difficulty === d
-                      ? 'bg-sky-600 text-white shadow-sm'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                  }`}>
-                  {d}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Questions + Duration */}
-          <div className="grid grid-cols-2 gap-3">
+            {/* Subject */}
             <div>
-              <p className="mb-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Questions</p>
-              <div className="flex gap-1.5 flex-wrap">
-                {[10, 20, 30, 45, 90].map(n => (
-                  <button key={n} onClick={() => setQuestionCount(n)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
-                      questionCount === n ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}>
-                    {n}
+              <p className="mb-2.5 text-xs font-bold text-slate-400 uppercase tracking-widest">Subject</p>
+              <div className="grid grid-cols-3 gap-2">
+                {SUBJECT_OPTIONS.map(opt => (
+                  <button
+                    key={opt.value}
+                    onClick={() => setSubject(opt.value)}
+                    className={`flex flex-col items-center gap-2 rounded-2xl border-2 py-3.5 transition-all ${
+                      subject === opt.value
+                        ? `${opt.bg} border-transparent ring-2 ${opt.ring} shadow-sm`
+                        : 'border-slate-100 bg-slate-50 hover:border-slate-200 hover:bg-white'
+                    }`}
+                  >
+                    <opt.icon size={20} className={subject === opt.value ? opt.color : 'text-slate-300'} />
+                    <span className={`text-xs font-bold ${subject === opt.value ? opt.color : 'text-slate-500'}`}>
+                      {opt.label}
+                    </span>
                   </button>
                 ))}
               </div>
             </div>
+
+            {/* Topics preview */}
+            {topicsPreview && (
+              <div className="rounded-2xl bg-slate-50 border border-slate-100 px-4 py-3">
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1.5">Syllabus</p>
+                <p className="text-xs text-slate-600 leading-relaxed">{topicsPreview}</p>
+              </div>
+            )}
+            {s.isFullSyllabus && (
+              <div className="rounded-2xl bg-emerald-50 border border-emerald-100 px-4 py-3 flex items-center gap-2">
+                <span className="text-base">📚</span>
+                <p className="text-xs font-semibold text-emerald-700">Full NEET Syllabus — Class XI & XII</p>
+              </div>
+            )}
+
+            {/* Difficulty */}
             <div>
-              <p className="mb-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Duration</p>
-              <div className="flex gap-1.5 flex-wrap">
-                {[15, 30, 45, 60, 120].map(n => (
-                  <button key={n} onClick={() => setDuration(n)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
-                      duration === n ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}>
-                    {n}m
+              <p className="mb-2.5 text-xs font-bold text-slate-400 uppercase tracking-widest">Difficulty</p>
+              <div className="grid grid-cols-4 gap-2">
+                {(['Easy', 'Medium', 'Hard', 'Mixed'] as const).map(d => (
+                  <button
+                    key={d}
+                    onClick={() => setDifficulty(d)}
+                    className={`rounded-xl py-2.5 text-xs font-bold transition-all ${
+                      difficulty === d
+                        ? DIFFICULTY_STYLES[d].active + ' shadow-sm'
+                        : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                    }`}
+                  >
+                    <span className="block text-base mb-0.5">{DIFFICULTY_STYLES[d].icon}</span>
+                    {d}
                   </button>
                 ))}
               </div>
             </div>
+
+            {/* Questions + Duration */}
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <p className="mb-2.5 text-xs font-bold text-slate-400 uppercase tracking-widest">Questions</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {[10, 20, 30, 45, 90].map(n => (
+                    <button
+                      key={n}
+                      onClick={() => setQuestionCount(n)}
+                      className={`rounded-xl px-3 py-2 text-xs font-bold transition-all ${
+                        questionCount === n
+                          ? 'bg-sky-600 text-white shadow-sm'
+                          : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                      }`}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="mb-2.5 text-xs font-bold text-slate-400 uppercase tracking-widest">Duration</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {[15, 30, 45, 60, 120].map(n => (
+                    <button
+                      key={n}
+                      onClick={() => setDuration(n)}
+                      className={`rounded-xl px-3 py-2 text-xs font-bold transition-all ${
+                        duration === n
+                          ? 'bg-sky-600 text-white shadow-sm'
+                          : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                      }`}
+                    >
+                      {n}m
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {mockMutation.isError && (
+              <div className="flex items-center gap-2 rounded-xl bg-red-50 border border-red-100 px-4 py-3">
+                <span className="text-base">⚠️</span>
+                <p className="text-xs text-red-600">Failed to generate. Make sure the AI service is running.</p>
+              </div>
+            )}
+
+            {/* CTA */}
+            <button
+              onClick={() => mockMutation.mutate()}
+              disabled={mockMutation.isPending}
+              className="w-full flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 py-4 text-sm font-bold text-white shadow-lg shadow-sky-200 hover:opacity-90 transition-all disabled:opacity-60 active:scale-[0.98]"
+            >
+              {mockMutation.isPending
+                ? <><Loader2 size={16} className="animate-spin" /> Generating your test…</>
+                : <><Trophy size={16} /> Generate & Start Mock Test</>
+              }
+            </button>
+
+            <p className="text-center text-xs text-slate-400">Powered by AI · Questions tailored to NEET pattern</p>
           </div>
-
-          {/* Summary pill row */}
-          <div className="flex flex-wrap gap-2">
-            {[
-              { label: subj.label, color: subj.color },
-              { label: `${questionCount} Questions`, color: 'text-sky-600' },
-              { label: `${duration} min`, color: 'text-amber-600' },
-              { label: difficulty, color: 'text-sky-600' },
-            ].map(({ label, color }) => (
-              <span key={label} className={`rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium ${color}`}>{label}</span>
-            ))}
-          </div>
-
-          {mockMutation.isError && (
-            <p className="text-xs text-red-600 bg-red-50 rounded-lg px-3 py-2">
-              Failed to generate. Make sure the AI service is running on port 8001.
-            </p>
-          )}
-
-          <button
-            onClick={() => mockMutation.mutate()}
-            disabled={mockMutation.isPending}
-            className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-sky-700 py-3 text-sm font-semibold text-white shadow-md hover:opacity-90 transition-opacity disabled:opacity-60 active:scale-[0.98]">
-            {mockMutation.isPending
-              ? <><Loader2 size={15} className="animate-spin" /> Generating…</>
-              : <><Trophy size={15} /> Generate & Start Mock Test</>
-            }
-          </button>
         </div>
       </div>
     </div>
