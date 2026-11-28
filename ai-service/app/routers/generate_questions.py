@@ -151,6 +151,8 @@ async def generate_questions(req: dict, _: dict = Depends(get_current_user)):
     try:
         data = json.loads(raw)
     except json.JSONDecodeError as e:
+        print(f"[LLM] JSON parse error: {e}")
+        print(f"[LLM] raw that failed: {raw}")
         raise HTTPException(status_code=500, detail=f"JSON parse error: {str(e)} | raw: {raw[:200]}")
 
     OPTION_LABELS = ['A', 'B', 'C', 'D']
@@ -160,66 +162,31 @@ async def generate_questions(req: dict, _: dict = Depends(get_current_user)):
         options = item["options"][:4]
         correct_idx = int(item["correctOption"])
         explanation = item.get("explanation", "")
-
-        # Strategy 1: find '= X' in explanation where X matches a different option
-        for i, opt in enumerate(options):
-            if i == correct_idx:
-                continue
-            opt_stripped = opt.strip()
-            if not opt_stripped:
-                continue
-            escaped = re.escape(opt_stripped)
-            if re.search(rf'=\s*{escaped}', explanation):
-                # Check current correctOption value is NOT also a result in explanation
-                cur_val = options[correct_idx].strip()
-                if not re.search(rf'=\s*{re.escape(cur_val)}', explanation):
-                    print(f"[VALIDATE] Fix correctOption {correct_idx}->{i} (explanation result={opt_stripped})")
-                    correct_idx = i
-                    item["correctOption"] = i
-                    item["correctOptions"] = [i]
-                    break
-
-        # Strategy 2: extract numeric result from explanation and match to nearest option
-        if correct_idx == int(item.get("_original_correct", correct_idx)):
-            # Try to find the last numeric result in explanation e.g. "= 0.125"
-            nums = re.findall(r'=\s*([0-9]+\.?[0-9]*)', explanation)
-            if nums:
-                calc_result = float(nums[-1])
-                # Find which option is numerically closest to calc_result
-                best_i, best_diff = correct_idx, float('inf')
-                for i, opt in enumerate(options):
-                    try:
-                        opt_num = float(re.search(r'[0-9]+\.?[0-9]*', opt).group())
-                        diff = abs(opt_num - calc_result)
-                        if diff < best_diff:
-                            best_diff, best_i = diff, i
-                    except Exception:
-                        continue
-                if best_i != correct_idx and best_diff < 0.01:
-                    print(f"[VALIDATE] Numeric fix correctOption {correct_idx}->{best_i} (calc={calc_result})")
-                    correct_idx = best_i
-                    item["correctOption"] = best_i
-                    item["correctOptions"] = [best_i]
-
-        # Rewrite the trailing answer statement to match correctOption
         correct_label = OPTION_LABELS[correct_idx]
         correct_value = options[correct_idx] if correct_idx < len(options) else ""
+        # Only rewrite trailing answer statement, never change correctOption
         explanation = re.sub(r'\.?\s*The correct answer is option [A-D][^.]*\.?\s*$', '', explanation).rstrip()
         explanation += f" The correct answer is option {correct_label}: {correct_value}."
         item["explanation"] = explanation
         return item
 
-    return {
-        "questions": [
-            {
-                "text": item["text"],
-                "options": item["options"][:4],
-                "correctOption": int(validate_and_fix(item)["correctOption"]),
-                "correctOptions": [int(x) for x in item.get("correctOptions", [item["correctOption"]])],
-                "questionType": "MCQ" if len(item.get("correctOptions", [])) > 1 else "SCQ",
-                "explanation": item.get("explanation", ""),
-                "chapter": item.get("chapter", chapter or subject_name),
-            }
-            for item in data
-        ]
-    }
+    import traceback
+    try:
+        return {
+            "questions": [
+                {
+                    "text": item["text"],
+                    "options": item["options"][:4],
+                    "correctOption": int(validate_and_fix(item)["correctOption"]),
+                    "correctOptions": [int(x) for x in item.get("correctOptions", [item["correctOption"]])],
+                    "questionType": "MCQ" if len(item.get("correctOptions", [])) > 1 else "SCQ",
+                    "explanation": item.get("explanation", ""),
+                    "chapter": item.get("chapter", chapter or subject_name),
+                }
+                for item in data
+            ]
+        }
+    except Exception as e:
+        print(f"[LLM] post-processing error: {e}")
+        print(traceback.format_exc())
+        raise HTTPException(status_code=500, detail=f"Post-processing error: {str(e)}")

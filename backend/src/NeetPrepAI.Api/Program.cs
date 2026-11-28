@@ -39,6 +39,7 @@ builder.Services.AddControllers()
     {
         o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
         o.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
+        o.JsonSerializerOptions.DictionaryKeyPolicy = null; // keep original casing
     });
 
 builder.Services.AddCors(opt =>
@@ -115,6 +116,16 @@ if (app.Environment.IsDevelopment())
 app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
+app.Use(async (context, next) =>
+{
+    try { await next(); }
+    catch (Exception ex)
+    {
+        var logger = context.RequestServices.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Unhandled exception: {Method} {Path}", context.Request.Method, context.Request.Path);
+        throw;
+    }
+});
 app.MapControllers();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
