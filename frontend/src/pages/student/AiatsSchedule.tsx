@@ -74,8 +74,8 @@ function UploadPaperModal({ s, onClose }: { s: TestScheduleDto; onClose: () => v
   const hasExisting = existing && existing.questionCount > 0
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-      <div className="animate-in slide-in-from-bottom-4 duration-300 w-full max-w-md rounded-2xl bg-white shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+      <div className="animate-in slide-in-from-bottom-4 fade-in duration-300 w-full max-w-md rounded-2xl bg-white shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between bg-gradient-to-r from-rose-600 to-rose-700 px-5 py-4">
           <div>
             <p className="text-xs text-rose-200">Upload Question Paper</p>
@@ -218,19 +218,15 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
       {/* Modal — bottom sheet on mobile, centered card on sm+ */}
-      <div className="animate-in slide-in-from-bottom-4 sm:slide-in-from-bottom-6 fade-in duration-300 relative w-full sm:max-w-md sm:mx-4 max-h-[92vh] sm:max-h-[90vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden">
+      <div className="animate-in slide-in-from-bottom-4 fade-in duration-300 relative w-full max-w-md max-h-[90vh] flex flex-col rounded-3xl bg-white shadow-2xl overflow-hidden">
 
         {/* Header */}
-        <div className="relative shrink-0 bg-gradient-to-br from-sky-500 via-sky-600 to-indigo-700 px-5 pt-2 pb-5 sm:px-6 sm:pt-6 sm:pb-7">
-          {/* Mobile drag handle */}
-          <div className="flex justify-center mb-2 sm:hidden">
-            <div className="h-1 w-10 rounded-full bg-white/40" />
-          </div>
+        <div className="relative shrink-0 bg-gradient-to-br from-sky-500 via-sky-600 to-indigo-700 px-5 pt-5 pb-5 sm:px-6 sm:pt-6 sm:pb-7">
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
             <div className="absolute bottom-0 left-1/3 h-24 w-24 rounded-full bg-indigo-400/20 blur-2xl" />
