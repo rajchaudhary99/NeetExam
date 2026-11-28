@@ -2,7 +2,7 @@ import { testsApi } from '@/api/tests'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import {
   AlertCircle, Bookmark, BookmarkCheck, ChevronLeft,
-  ChevronRight, Clock, RotateCcw, Send, X
+  ChevronRight, Clock, Grid3X3, RotateCcw, Send, X
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -40,6 +40,7 @@ export default function TakeTest() {
   })
   const [timeLeft, setTimeLeft] = useState<number | null>(null)
   const [showConfirm, setShowConfirm] = useState(false)
+  const [showPalette, setShowPalette] = useState(false)
 
   // Autosave to localStorage
   useEffect(() => { if (id) localStorage.setItem(`test-answers-${id}`, JSON.stringify(answers)) }, [answers, id])
@@ -202,16 +203,24 @@ export default function TakeTest() {
           {mins}:{secs}
         </div>
 
-        <button onClick={() => setShowConfirm(true)} disabled={submitMutation.isPending}
-          className="flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 disabled:opacity-60">
-          <Send size={14} />
-          {submitMutation.isPending ? 'Submitting…' : 'Submit'}
-        </button>
+        <div className="flex items-center gap-2">
+          <button onClick={() => setShowPalette(true)}
+            className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-50 lg:hidden">
+            <Grid3X3 size={14} />
+            <span className="text-xs">{answered}/{test.questions.length}</span>
+          </button>
+          <button onClick={() => setShowConfirm(true)} disabled={submitMutation.isPending}
+            className="flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 disabled:opacity-60">
+            <Send size={14} />
+            <span className="hidden sm:inline">{submitMutation.isPending ? 'Submitting…' : 'Submit'}</span>
+            <span className="sm:hidden">{submitMutation.isPending ? '…' : 'Submit'}</span>
+          </button>
+        </div>
       </header>
 
       <div className="flex flex-1 overflow-hidden">
         {/* Main Question Area */}
-        <div className="flex flex-1 flex-col overflow-y-auto p-5">
+        <div className="flex flex-1 flex-col overflow-y-auto p-4 lg:p-5">
           <div className="mx-auto w-full max-w-2xl">
             {/* Question card */}
             <div className="mb-5 rounded-2xl border border-slate-100 bg-white shadow-sm overflow-hidden">
@@ -322,8 +331,8 @@ export default function TakeTest() {
           </div>
         </div>
 
-        {/* Question Palette */}
-        <div className="w-56 shrink-0 overflow-y-auto border-l border-slate-100 bg-white p-4">
+        {/* Question Palette — desktop sidebar */}
+        <div className="hidden lg:flex w-56 shrink-0 overflow-y-auto border-l border-slate-100 bg-white p-4 flex-col">
           <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-400">Question Palette</p>
           <div className="grid grid-cols-4 gap-1.5 mb-5">
             {test.questions.map((q, i) => {
@@ -374,6 +383,64 @@ export default function TakeTest() {
           </div>
         </div>
       </div>
+
+      {/* Mobile Palette Bottom Sheet */}
+      {showPalette && (
+        <div className="fixed inset-0 z-50 lg:hidden" onClick={() => setShowPalette(false)}>
+          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute bottom-0 left-0 right-0 rounded-t-2xl bg-white p-4 max-h-[70vh] overflow-y-auto"
+            onClick={e => e.stopPropagation()}>
+            <div className="mb-1 flex items-center justify-between">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Question Palette</p>
+              <button onClick={() => setShowPalette(false)} className="rounded-lg p-1 hover:bg-slate-100">
+                <X size={16} className="text-slate-500" />
+              </button>
+            </div>
+            <div className="grid grid-cols-5 gap-1.5 mb-4">
+              {test.questions.map((q, i) => {
+                const status = getStatus(q.id)
+                const isCurrent = i === current
+                return (
+                  <button key={q.id} onClick={() => { handleNavigate(i); setShowPalette(false) }}
+                    className={`rounded-lg py-2 text-xs font-semibold transition-all ${
+                      isCurrent
+                        ? 'ring-2 ring-sky-400 ring-offset-1 scale-110 shadow-sm ' + STATUS_STYLE[status]
+                        : STATUS_STYLE[status]
+                    }`}>
+                    {i + 1}
+                  </button>
+                )
+              })}
+            </div>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-slate-100 pt-3">
+              {[
+                { color: 'bg-emerald-500', label: 'Answered' },
+                { color: 'bg-red-400', label: 'Not answered' },
+                { color: 'bg-sky-500', label: 'Marked for review' },
+                { color: 'bg-slate-200', label: 'Not visited' },
+              ].map(({ color, label }) => (
+                <div key={label} className="flex items-center gap-1.5 text-xs text-slate-500">
+                  <span className={`h-3 w-3 rounded ${color} shrink-0`} />
+                  {label}
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 grid grid-cols-4 gap-1.5 border-t border-slate-100 pt-3">
+              {[
+                { label: 'Answered', value: Object.keys(answers).length, color: 'text-emerald-600' },
+                { label: 'Marked', value: markedForReview.size, color: 'text-sky-600' },
+                { label: 'Skipped', value: test.questions.length - answered, color: 'text-red-500' },
+                { label: 'Total', value: test.questions.length, color: 'text-slate-600' },
+              ].map(({ label, value, color }) => (
+                <div key={label} className="rounded-lg bg-slate-50 p-2 text-center">
+                  <p className={`text-base font-bold ${color}`}>{value}</p>
+                  <p className="text-xs text-slate-400">{label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Confirm Submit Modal */}
       {showConfirm && (

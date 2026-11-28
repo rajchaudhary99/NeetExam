@@ -474,6 +474,10 @@ namespace NeetPrepAI.Infrastructure.Migrations
                     b.Property<int>("CorrectOption")
                         .HasColumnType("integer");
 
+                    b.Property<List<int>>("CorrectOptions")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -486,6 +490,13 @@ namespace NeetPrepAI.Infrastructure.Migrations
                     b.Property<List<string>>("Options")
                         .IsRequired()
                         .HasColumnType("jsonb");
+
+                    b.Property<string>("QuestionType")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("SourceTestCode")
+                        .HasColumnType("text");
 
                     b.Property<int>("Subject")
                         .HasColumnType("integer");
