@@ -471,7 +471,7 @@ export default function TestsModule() {
         {/* Mock config */}
         {activeTab === 'mock' && (
           <div className="animate-in slide-in-from-bottom-4 duration-300 stagger-2 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm space-y-5">
-
+            <div>
               <h2 className="mb-3 text-sm font-semibold text-gray-900">Difficulty Level</h2>
               <DifficultyPicker value={difficulty} onChange={setDifficulty} />
             </div>
