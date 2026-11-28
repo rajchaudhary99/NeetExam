@@ -226,9 +226,9 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
       <div className="animate-in slide-in-from-bottom-4 sm:slide-in-from-bottom-6 fade-in duration-300 relative w-full sm:max-w-md sm:mx-4 max-h-[92vh] sm:max-h-[90vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden">
 
         {/* Header */}
-        <div className="relative shrink-0 bg-gradient-to-br from-sky-500 via-sky-600 to-indigo-700 px-5 pt-4 pb-6 sm:px-6 sm:pt-6 sm:pb-7">
+        <div className="relative shrink-0 bg-gradient-to-br from-sky-500 via-sky-600 to-indigo-700 px-5 pt-2 pb-5 sm:px-6 sm:pt-6 sm:pb-7">
           {/* Mobile drag handle */}
-          <div className="flex justify-center mb-3 sm:hidden">
+          <div className="flex justify-center mb-2 sm:hidden">
             <div className="h-1 w-10 rounded-full bg-white/40" />
           </div>
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -237,7 +237,7 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
           </div>
           <div className="relative flex items-start justify-between">
             <div>
-              <div className="flex items-center gap-2 mb-1.5">
+              <div className="flex items-center gap-2 mb-1">
                 <span className="rounded-full bg-white/20 border border-white/30 px-2.5 py-0.5 text-xs font-semibold text-white tracking-wide">
                   🎯 Full Mock Test
                 </span>
@@ -247,8 +247,8 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
                   </span>
                 )}
               </div>
-              <h3 className="text-2xl font-extrabold text-white tracking-tight">{s.testCode}</h3>
-              <p className="mt-0.5 text-sm text-sky-200">
+              <h3 className="text-xl font-extrabold text-white tracking-tight sm:text-2xl">{s.testCode}</h3>
+              <p className="mt-0 text-xs text-sky-200 sm:mt-0.5 sm:text-sm">
                 {new Date(s.testDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
               </p>
             </div>
@@ -260,7 +260,7 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
             </button>
           </div>
           {/* Live summary pills */}
-          <div className="relative mt-4 flex flex-wrap gap-2">
+          <div className="relative mt-2.5 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
             {[
               { label: subj.label,            icon: '📚' },
               { label: `${questionCount} Qs`, icon: '❓' },
