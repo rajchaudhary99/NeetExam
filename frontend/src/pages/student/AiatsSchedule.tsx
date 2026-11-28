@@ -6,7 +6,7 @@ import {
   Sparkles, ChevronDown, ChevronUp, Trophy, Loader2, X,
   Upload, FileText, CheckCircle2
 } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const TYPE_STYLES: Record<string, { bg: string; text: string; border: string; dot: string }> = {
@@ -181,6 +181,12 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
   const [duration, setDuration] = useState(30)
   const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard' | 'Mixed'>('Mixed')
 
+  // Lock background scroll
+  useEffect(() => {
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = '' }
+  }, [])
+
   const chapterForSubject = () => {
     if (s.isFullSyllabus) return undefined
     const topics = subject === 0 ? s.physicsTopics
@@ -216,10 +222,10 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
       onClick={e => { if (e.target === e.currentTarget) onClose() }}
     >
       {/* Backdrop */}
-      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" />
+      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
 
       {/* Scroll container with top padding */}
-      <div className="relative flex min-h-full items-start justify-center px-4 pt-16 pb-8">
+      <div className="relative flex min-h-full items-start justify-center px-4 pt-20 pb-8">
         <div className="animate-in slide-in-from-bottom-6 fade-in duration-300 w-full max-w-md rounded-3xl bg-white shadow-2xl overflow-hidden">
 
           {/* Header */}
