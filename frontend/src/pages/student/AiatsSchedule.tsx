@@ -181,11 +181,14 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
   const [duration, setDuration] = useState(30)
   const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard' | 'Mixed'>('Mixed')
 
-  // Lock background scroll
   useEffect(() => {
     const el = document.getElementById('main-scroll')
     if (el) el.style.overflow = 'hidden'
-    return () => { if (el) el.style.overflow = '' }
+    document.body.style.overflow = 'hidden'
+    return () => {
+      if (el) el.style.overflow = ''
+      document.body.style.overflow = ''
+    }
   }, [])
 
   const chapterForSubject = () => {
@@ -218,15 +221,19 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
-      {/* Modal */}
-      <div className="animate-in slide-in-from-bottom-6 fade-in duration-300 relative w-full max-w-md max-h-[90vh] flex flex-col rounded-3xl bg-white shadow-2xl overflow-hidden">
+      {/* Modal — bottom sheet on mobile, centered card on sm+ */}
+      <div className="animate-in slide-in-from-bottom-4 sm:slide-in-from-bottom-6 fade-in duration-300 relative w-full sm:max-w-md sm:mx-4 max-h-[92vh] sm:max-h-[90vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden">
 
         {/* Header */}
-        <div className="relative shrink-0 bg-gradient-to-br from-sky-500 via-sky-600 to-indigo-700 px-6 pt-6 pb-7">
+        <div className="relative shrink-0 bg-gradient-to-br from-sky-500 via-sky-600 to-indigo-700 px-5 pt-4 pb-6 sm:px-6 sm:pt-6 sm:pb-7">
+          {/* Mobile drag handle */}
+          <div className="flex justify-center mb-3 sm:hidden">
+            <div className="h-1 w-10 rounded-full bg-white/40" />
+          </div>
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
             <div className="absolute bottom-0 left-1/3 h-24 w-24 rounded-full bg-indigo-400/20 blur-2xl" />
@@ -271,7 +278,7 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
         </div>
 
         {/* Scrollable body */}
-        <div className="overflow-y-auto flex-1 px-6 py-5 space-y-5">
+        <div className="overflow-y-auto flex-1 px-5 py-4 space-y-4 sm:px-6 sm:py-5 sm:space-y-5">
 
           {/* Subject */}
           <div>
@@ -281,13 +288,13 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
                 <button
                   key={opt.value}
                   onClick={() => setSubject(opt.value)}
-                  className={`flex flex-col items-center gap-2 rounded-2xl border-2 py-3.5 transition-all ${
+                  className={`flex flex-col items-center gap-1.5 rounded-2xl border-2 py-4 transition-all active:scale-95 ${
                     subject === opt.value
                       ? `${opt.bg} border-transparent ring-2 ${opt.ring} shadow-sm`
-                      : 'border-slate-100 bg-slate-50 hover:border-slate-200 hover:bg-white'
+                      : 'border-slate-100 bg-slate-50 hover:border-slate-200'
                   }`}
                 >
-                  <opt.icon size={20} className={subject === opt.value ? opt.color : 'text-slate-300'} />
+                  <opt.icon size={22} className={subject === opt.value ? opt.color : 'text-slate-300'} />
                   <span className={`text-xs font-bold ${subject === opt.value ? opt.color : 'text-slate-500'}`}>
                     {opt.label}
                   </span>
@@ -318,7 +325,7 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
                 <button
                   key={d}
                   onClick={() => setDifficulty(d)}
-                  className={`rounded-xl py-2.5 text-xs font-bold transition-all ${
+                  className={`rounded-xl py-3 text-xs font-bold transition-all active:scale-95 ${
                     difficulty === d
                       ? DIFFICULTY_STYLES[d].active + ' shadow-sm'
                       : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
@@ -340,7 +347,7 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
                   <button
                     key={n}
                     onClick={() => setQuestionCount(n)}
-                    className={`rounded-xl px-3 py-2 text-xs font-bold transition-all ${
+                    className={`rounded-xl px-3 py-2.5 text-xs font-bold transition-all active:scale-95 ${
                       questionCount === n
                         ? 'bg-sky-600 text-white shadow-sm'
                         : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
@@ -358,7 +365,7 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
                   <button
                     key={n}
                     onClick={() => setDuration(n)}
-                    className={`rounded-xl px-3 py-2 text-xs font-bold transition-all ${
+                    className={`rounded-xl px-3 py-2.5 text-xs font-bold transition-all active:scale-95 ${
                       duration === n
                         ? 'bg-sky-600 text-white shadow-sm'
                         : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
@@ -390,7 +397,7 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
             }
           </button>
 
-          <p className="text-center text-xs text-slate-400 pb-1">Powered by AI · Questions tailored to NEET pattern</p>
+          <p className="text-center text-xs text-slate-400 pb-safe pb-2">Powered by AI · Questions tailored to NEET pattern</p>
         </div>
       </div>
     </div>
@@ -475,37 +482,37 @@ function ScheduleCard({ s, isNext }: { s: TestScheduleDto; isNext: boolean }) {
             </div>
 
             {/* Action buttons */}
-            <div className="shrink-0 flex flex-wrap items-center gap-2">
+            <div className="shrink-0 flex flex-col xs:flex-row flex-wrap items-end xs:items-center gap-1.5">
               <button onClick={() => setExpanded(v => !v)}
-                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-500 transition hover:bg-slate-50">
+                className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-500 transition hover:bg-slate-50">
                 {expanded ? 'Hide' : 'Topics'}
               </button>
 
-              {/* Upload Paper button */}
               <button onClick={() => setUploadModalOpen(true)}
-                className="flex items-center gap-1.5 rounded-lg bg-rose-50 border border-rose-200 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100">
-                <Upload size={11} /> Upload Paper
+                className="flex items-center gap-1 rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100">
+                <Upload size={11} />
+                <span className="hidden sm:inline">Upload</span>
+                <span className="sm:hidden">Paper</span>
               </button>
 
-              {/* Full Mock Test button — always shown */}
               <button onClick={() => setMockModalOpen(true)}
-                className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-sky-600 to-sky-700 px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 shadow-sm">
-                <Trophy size={11} /> Mock Test
+                className="flex items-center gap-1 rounded-lg bg-gradient-to-r from-sky-600 to-sky-700 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 shadow-sm">
+                <Trophy size={11} />
+                <span>Mock</span>
               </button>
 
-              {/* Topic-wise practice — only for non-full-syllabus */}
               {!s.isFullSyllabus && practiceTopics.length > 0 && (
                 <button onClick={() => setPracticeOpen(v => !v)}
-                  className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200">
+                  className="flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200">
                   <Sparkles size={11} />
-                  Practice
+                  <span>Practice</span>
                   {practiceOpen ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
                 </button>
               )}
               {s.isFullSyllabus && (
                 <button
                   onClick={() => navigate('/student/tests-module', { state: { aiats: { testCode: s.testCode, subject: 0, chapter: undefined, isFullSyllabus: true } } })}
-                  className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200">
+                  className="flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200">
                   <Sparkles size={11} /> Practice
                 </button>
               )}
@@ -577,17 +584,17 @@ export default function AiatsSchedule() {
 
   return (
     <div className="min-h-full">
-      <div className="bg-gradient-to-r from-sky-600 to-indigo-700 px-5 py-7 text-white sm:px-8 sm:py-8">
-        <h1 className="text-xl font-bold sm:text-2xl">AIATS Prime Schedule</h1>
-        <p className="mt-1 text-sm text-sky-200">NEET 2026-27 · Class XII Passed · 2:00 PM – 5:00 PM</p>
-        <div className="mt-4 flex flex-wrap gap-3">
+      <div className="bg-gradient-to-br from-sky-600 via-sky-600 to-indigo-700 px-4 py-6 text-white sm:px-8 sm:py-8">
+        <h1 className="text-lg font-bold sm:text-2xl">AIATS Prime Schedule</h1>
+        <p className="mt-0.5 text-xs text-sky-200 sm:text-sm">NEET 2026-27 · Class XII Passed · 2:00 PM – 5:00 PM</p>
+        <div className="mt-4 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-3">
           {[
-            { label: 'Total Tests', value: schedules?.length ?? 0 },
-            { label: 'Upcoming',    value: upcoming.length },
-            { label: 'Completed',   value: past.length },
+            { label: 'Total', value: schedules?.length ?? 0 },
+            { label: 'Upcoming', value: upcoming.length },
+            { label: 'Done', value: past.length },
           ].map(({ label, value }) => (
-            <div key={label} className="rounded-xl bg-white/15 px-4 py-2 backdrop-blur">
-              <p className="text-xl font-bold">{value}</p>
+            <div key={label} className="rounded-xl bg-white/15 px-3 py-2 text-center backdrop-blur sm:px-4">
+              <p className="text-xl font-bold sm:text-2xl">{value}</p>
               <p className="text-xs text-sky-200">{label}</p>
             </div>
           ))}
@@ -609,22 +616,22 @@ export default function AiatsSchedule() {
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             {FILTERS.map(f => (
               <button key={f} onClick={() => setFilter(f)}
-                className={`rounded-full px-3 py-1.5 text-xs font-semibold transition sm:px-4 ${
-                  filter === f ? 'bg-sky-600 text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                  filter === f ? 'bg-sky-600 text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-600'
                 }`}>
                 {f}
               </button>
             ))}
           </div>
           <button onClick={() => setShowPast(v => !v)}
-            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-              showPast ? 'bg-slate-700 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              showPast ? 'bg-slate-700 text-white' : 'border border-slate-200 bg-white text-slate-600'
             }`}>
-            {showPast ? '✓ Showing Past' : 'Show Past Tests'}
+            {showPast ? '✓ Past' : 'Past'}
           </button>
         </div>
 

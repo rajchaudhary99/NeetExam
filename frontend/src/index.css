@@ -111,6 +111,15 @@ button, a, input, select, textarea {
 .animate-backdrop-in {
   animation: backdrop-in 0.2s ease both;
 }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.slide-in-from-bottom-6 { animation-name: slide-in-from-bottom-6; }
+@keyframes slide-in-from-bottom-6 {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
 .stagger-1 { animation-delay: 60ms; }
 .stagger-2 { animation-delay: 120ms; }
 .stagger-3 { animation-delay: 180ms; }
