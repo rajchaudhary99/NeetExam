@@ -129,7 +129,7 @@ export default function StudentLayout() {
         </header>
 
         {/* Page content */}
-        <main className="flex-1 overflow-y-auto pb-20 lg:pb-0">
+        <main id="main-scroll" className="flex-1 overflow-y-auto pb-20 lg:pb-0">
           <div className="animate-page-enter h-full">
             <Outlet />
           </div>

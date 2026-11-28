@@ -183,14 +183,9 @@ function MockTestModal({ s, onClose }: { s: TestScheduleDto; onClose: () => void
 
   // Lock background scroll
   useEffect(() => {
-    const html = document.documentElement
-    const body = document.body
-    html.style.overflow = 'hidden'
-    body.style.overflow = 'hidden'
-    return () => {
-      html.style.overflow = ''
-      body.style.overflow = ''
-    }
+    const el = document.getElementById('main-scroll')
+    if (el) el.style.overflow = 'hidden'
+    return () => { if (el) el.style.overflow = '' }
   }, [])
 
   const chapterForSubject = () => {
